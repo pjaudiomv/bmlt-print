@@ -4,7 +4,7 @@ Guidelines for AI agents working in this repository.
 
 ## Project Overview
 
-**BMLT Print** is a client-side Svelte 5 + Vite single-page application that generates Narcotics Anonymous meeting list PDFs from any BMLT root server. All work happens in the browser — no backend. The user picks a root server from the Tomato list, drills into a region and one or more service bodies, applies filters, optionally adds rich-text custom content, and downloads a PDF.
+**BMLT Print** is a client-side Svelte 5 + Vite single-page application that generates Narcotics Anonymous meeting list PDFs from any BMLT root server. All work happens in the browser — no backend. The user picks a root server from the BMLT aggregator list, drills into a region and one or more service bodies, applies filters, optionally adds rich-text custom content, and downloads a PDF.
 
 ## Tech Stack
 
@@ -41,12 +41,12 @@ Always run `npm run lint` before finishing a task. Fix all lint errors and warni
 src/
   assets/                   # Static assets
   components/
-    ServerSelector.svelte   # Tomato root server → region → multi-select service bodies
+    ServerSelector.svelte   # Aggregator root server → region → multi-select service bodies
     MeetingFilters.svelte   # Venue type, format codes, recursive toggle
     RichTextEditor.svelte   # Tiptap-based custom content editor (uncontrolled)
     SettingsBar.svelte      # Export / Import / Reset settings
   utils/
-    tomato.ts               # Fetches Tomato rootServerList.json
+    aggregator.ts           # Fetches aggregator rootServerList.json
     pdfGenerator.ts         # pdfmake doc definition, QR SVG embedding, html→pdfmake
     settings.ts             # localStorage + JSON import/export helpers
   types/
@@ -94,7 +94,7 @@ Use these aliases — do not use relative `../../` paths when an alias applies:
 
 - Tests live in `src/tests/` with a `setup.ts` that imports jest-dom and stubs `window.matchMedia`.
 - Use `@testing-library/svelte` for component tests.
-- Stub `fetch` when a component mounts and fetches (e.g., the Tomato server list) to keep tests hermetic.
+- Stub `fetch` when a component mounts and fetches (e.g., the aggregator server list) to keep tests hermetic.
 - Run `npm run test` to verify changes don't break existing tests.
 
 ## CI/CD
@@ -121,4 +121,4 @@ Do not manually bump dependencies unless the task requires it.
 - **Tiptap**: https://tiptap.dev/docs
 - **pdfmake**: https://pdfmake.github.io/docs/
 - **BMLT query client**: https://github.com/bmlt-enabled/bmlt-query-client
-- **Tomato root server list**: https://github.com/bmlt-enabled/tomato
+- **Aggregator root server list**: see `src/utils/aggregator.ts` for the upstream URL

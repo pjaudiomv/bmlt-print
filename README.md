@@ -1,10 +1,10 @@
 # BMLT Print
 
-A headless, client-side PDF generator for Narcotics Anonymous meeting lists pulled from any [BMLT](https://bmlt.app) root server. Everything runs in the browser — pick a root server from the [Tomato list](https://github.com/bmlt-enabled/tomato), choose one or more service bodies, apply filters, and download a formatted PDF with QR codes for virtual meetings.
+A headless, client-side PDF generator for Narcotics Anonymous meeting lists pulled from any [BMLT](https://bmlt.app) root server. Everything runs in the browser — pick a root server from the BMLT aggregator list, choose one or more service bodies, apply filters, and download a formatted PDF with QR codes for virtual meetings.
 
 ## Features
 
-- Root server picker sourced from the Tomato server list
+- Root server picker sourced from the BMLT aggregator server list
 - Region + multi-select service body selection
 - Filter meetings by venue type (in-person / virtual / hybrid), format codes, and recursive child-body inclusion
 - Optional rich-text custom content section (tiptap) that renders inline in the PDF
@@ -52,7 +52,7 @@ src/
     RichTextEditor.svelte   # Tiptap-based custom content editor
     SettingsBar.svelte      # Export / Import / Reset settings
   utils/
-    tomato.ts               # Fetches Tomato rootServerList.json
+    aggregator.ts           # Fetches aggregator rootServerList.json
     pdfGenerator.ts         # pdfmake doc definition + QR embedding + HTML conversion
     settings.ts             # localStorage + JSON import/export
   types/

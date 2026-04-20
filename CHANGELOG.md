@@ -1,6 +1,6 @@
 ## 0.1.0 (April 20, 2026)
 * Initial BMLT Print release.
-* Tomato-backed root server picker with region + multi-select service body selection.
+* Aggregator-backed root server picker with region + multi-select service body selection.
 * Meeting filters: venue type, format codes, recursive child-body inclusion.
 * pdfmake-based PDF generation grouped by day of week, with unbreakable meeting blocks.
 * Inline SVG QR codes for meetings with a virtual meeting link.

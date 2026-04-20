@@ -1,8 +1,8 @@
 <script lang="ts">
   import { untrack } from 'svelte';
   import { BmltClient, type ServiceBody } from 'bmlt-query-client';
-  import type { TomatoServer } from '@/types/index';
-  import { fetchTomatoServers } from '@utils/tomato';
+  import type { AggregatorServer } from '@/types/index';
+  import { fetchAggregatorServers } from '@utils/aggregator';
 
   export interface ServerSelection {
     rootURL: string;
@@ -25,7 +25,7 @@
   const seedRegionId = untrack(() => initialRegionId);
   const seedServiceBodyIds = untrack(() => [...initialServiceBodyIds]);
 
-  let tomatoServers = $state<TomatoServer[]>([]);
+  let aggregatorServers = $state<AggregatorServer[]>([]);
   let selectedRootURL = $state(seedRootURL);
   let allServiceBodies = $state<ServiceBody[]>([]);
   let selectedRegionId = $state(seedRegionId);
@@ -44,7 +44,7 @@
     loadingServers = true;
     errorMessage = '';
     try {
-      tomatoServers = await fetchTomatoServers();
+      aggregatorServers = await fetchAggregatorServers();
     } catch (err) {
       errorMessage = err instanceof Error ? err.message : 'Failed to load server list';
     } finally {
@@ -163,7 +163,7 @@
       disabled={loadingServers}
     >
       <option value="">{loadingServers ? 'Loading servers…' : 'Select a root server'}</option>
-      {#each tomatoServers as server (server.rootURL)}
+      {#each aggregatorServers as server (server.rootURL)}
         <option value={server.rootURL}>{server.name}</option>
       {/each}
     </select>

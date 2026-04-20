@@ -1,4 +1,4 @@
-export interface TomatoServer {
+export interface AggregatorServer {
   name: string;
   rootURL: string;
 }
